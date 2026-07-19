@@ -1,0 +1,16 @@
+version: "3.9"
+
+services:
+  shawnbookshop:
+    build: .
+    container_name: shawnbookshop
+    restart: unless-stopped
+    ports:
+      - "8070:8080"
+    volumes:
+      - shawnbookshop-data:/app/data
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Production
+
+volumes:
+  shawnbookshop-data:

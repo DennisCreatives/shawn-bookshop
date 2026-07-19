@@ -1,0 +1,72 @@
+@model Sale
+@inject Microsoft.Extensions.Options.IOptions<ShopSettings> ShopOptions
+@{
+    ViewData["Title"] = "Receipt " + Model.ReceiptNumber;
+    var shop = ShopOptions.Value;
+    Layout = "_Layout";
+}
+
+<div class="text-center mb-3 no-print">
+    <button onclick="window.print()" class="btn btn-shawn"><i class="fa-solid fa-print"></i> Print Receipt</button>
+    <a asp-action="Pos" class="btn btn-outline-secondary"><i class="fa-solid fa-cash-register"></i> New Sale</a>
+    <a asp-action="Index" class="btn btn-outline-secondary">Sales History</a>
+</div>
+
+<div class="receipt-box">
+    <div class="text-center">
+        <img src="@shop.LogoPath" alt="@shop.ShopName logo" class="receipt-logo" />
+        <h4 class="mb-0 fw-bold">@shop.ShopName.ToUpper()</h4>
+        <div class="small">@shop.Slogan</div>
+        <div class="small">@shop.Address</div>
+        <div class="small">Tel: @shop.Phone &middot; @shop.Email</div>
+        <div class="small">PIN: @shop.TaxPin</div>
+    </div>
+
+    <hr />
+
+    <div class="small">
+        <div><strong>Receipt No:</strong> @Model.ReceiptNumber</div>
+        <div><strong>Date:</strong> @Model.SaleDate.ToString("dd MMM yyyy, HH:mm")</div>
+        <div><strong>Cashier:</strong> @Model.CashierName</div>
+        <div><strong>Customer:</strong> @(Model.Customer?.FullName ?? "Walk-in Customer")</div>
+    </div>
+
+    <hr />
+
+    <table class="table table-sm small mb-0">
+        <thead>
+            <tr><th>Item</th><th class="text-end">Qty</th><th class="text-end">Price</th><th class="text-end">Total</th></tr>
+        </thead>
+        <tbody>
+        @foreach (var item in Model.SaleItems)
+        {
+            <tr>
+                <td>@item.BookTitleSnapshot</td>
+                <td class="text-end">@item.Quantity</td>
+                <td class="text-end">@item.UnitPrice.ToString("N2")</td>
+                <td class="text-end">@item.LineTotal.ToString("N2")</td>
+            </tr>
+        }
+        </tbody>
+    </table>
+
+    <hr />
+
+    <div class="d-flex justify-content-between small"><span>Subtotal</span><span>KES @Model.SubTotal.ToString("N2")</span></div>
+    <div class="d-flex justify-content-between small"><span>Discount</span><span>- KES @Model.Discount.ToString("N2")</span></div>
+    <div class="d-flex justify-content-between small"><span>VAT (16%)</span><span>KES @Model.Tax.ToString("N2")</span></div>
+    <div class="d-flex justify-content-between fw-bold fs-5"><span>TOTAL</span><span>KES @Model.Total.ToString("N2")</span></div>
+
+    <hr />
+
+    <div class="d-flex justify-content-between small"><span>Payment Method</span><span>@Model.PaymentMethod</span></div>
+    <div class="d-flex justify-content-between small"><span>Amount Paid</span><span>KES @Model.AmountPaid.ToString("N2")</span></div>
+    <div class="d-flex justify-content-between small"><span>Change</span><span>KES @Model.Change.ToString("N2")</span></div>
+
+    <hr />
+
+    <div class="text-center small">
+        <p class="mb-1">Thank you for shopping at @shop.ShopName!</p>
+        <p class="mb-0">Books are non-refundable but exchangeable within 7 days with this receipt.</p>
+    </div>
+</div>

@@ -1,0 +1,78 @@
+@model object
+@{
+    ViewData["Title"] = "Dashboard";
+}
+
+<h2 class="mb-4"><i class="fa-solid fa-gauge"></i> Dashboard</h2>
+
+<div class="row g-3 mb-4">
+    <div class="col-md-3">
+        <div class="stat-card navy">
+            <div class="small">Today's Sales</div>
+            <div class="fs-3 fw-bold">KES @(((decimal)ViewBag.TodaySales).ToString("N2"))</div>
+            <div class="small">@ViewBag.TodayTransactions transaction(s)</div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="stat-card gold">
+            <div class="small">This Month</div>
+            <div class="fs-3 fw-bold">KES @(((decimal)ViewBag.MonthSales).ToString("N2"))</div>
+            <div class="small">Total revenue</div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="stat-card green">
+            <div class="small">Books in Catalogue</div>
+            <div class="fs-3 fw-bold">@ViewBag.TotalBooks</div>
+            <div class="small">@ViewBag.TotalStock units in stock</div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="stat-card red">
+            <div class="small">Low Stock Alerts</div>
+            <div class="fs-3 fw-bold">@ViewBag.LowStockCount</div>
+            <div class="small">@ViewBag.TotalCustomers registered customers</div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-3">
+    <div class="col-lg-7">
+        <div class="card card-shawn p-3">
+            <h5><i class="fa-solid fa-receipt"></i> Recent Sales</h5>
+            <table class="table table-sm table-hover mt-2">
+                <thead><tr><th>Receipt #</th><th>Customer</th><th>Date</th><th class="text-end">Total</th></tr></thead>
+                <tbody>
+                @foreach (var sale in ViewBag.RecentSales)
+                {
+                    <tr>
+                        <td><a asp-controller="Sales" asp-action="Receipt" asp-route-id="@sale.Id">@sale.ReceiptNumber</a></td>
+                        <td>@(sale.Customer?.FullName ?? "Walk-in")</td>
+                        <td>@sale.SaleDate.ToString("dd MMM yyyy, HH:mm")</td>
+                        <td class="text-end">KES @sale.Total.ToString("N2")</td>
+                    </tr>
+                }
+                </tbody>
+            </table>
+            <a asp-controller="Sales" asp-action="Pos" class="btn btn-shawn"><i class="fa-solid fa-cash-register"></i> Start New Sale</a>
+        </div>
+    </div>
+    <div class="col-lg-5">
+        <div class="card card-shawn p-3">
+            <h5><i class="fa-solid fa-triangle-exclamation text-danger"></i> Low Stock Books</h5>
+            <table class="table table-sm mt-2">
+                <thead><tr><th>Title</th><th>Author</th><th class="text-end">Stock</th></tr></thead>
+                <tbody>
+                @foreach (var book in ViewBag.LowStockBooks)
+                {
+                    <tr>
+                        <td>@book.Title</td>
+                        <td>@(book.Author?.FullName)</td>
+                        <td class="text-end"><span class="badge low-stock-badge">@book.StockQuantity</span></td>
+                    </tr>
+                }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
