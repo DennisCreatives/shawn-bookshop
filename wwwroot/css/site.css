@@ -1,9 +1,9 @@
 :root {
-  --navy: #1B2A4A;
-  --navy-light: #2C3E6B;
-  --gold: #C9A227;
-  --gold-light: #F4D879;
-  --cream: #FBF3DD;
+  --charcoal: #26282B;
+  --charcoal-light: #3D3F42;
+  --orange: #E07A2C;
+  --orange-light: #F5A25D;
+  --parchment: #F2EFEA;
 }
 
 body {
@@ -12,11 +12,11 @@ body {
 }
 
 .navbar-shawn {
-  background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
+  background: linear-gradient(135deg, var(--charcoal) 0%, var(--charcoal-light) 100%);
 }
 
 .navbar-shawn .navbar-brand, .navbar-shawn .nav-link {
-  color: var(--gold-light) !important;
+  color: var(--orange-light) !important;
 }
 
 .navbar-shawn .nav-link:hover {
@@ -30,16 +30,16 @@ body {
 }
 
 .btn-shawn {
-  background-color: var(--gold);
-  border-color: var(--gold);
-  color: var(--navy);
+  background-color: var(--orange);
+  border-color: var(--orange);
+  color: var(--charcoal);
   font-weight: 600;
 }
 
 .btn-shawn:hover {
-  background-color: var(--gold-light);
-  border-color: var(--gold-light);
-  color: var(--navy);
+  background-color: var(--orange-light);
+  border-color: var(--orange-light);
+  color: var(--charcoal);
 }
 
 .card-shawn {
@@ -54,14 +54,14 @@ body {
   padding: 1.25rem;
 }
 
-.stat-card.navy { background: linear-gradient(135deg, var(--navy), var(--navy-light)); }
-.stat-card.gold { background: linear-gradient(135deg, var(--gold), var(--gold-light)); color: var(--navy); }
+.stat-card.navy { background: linear-gradient(135deg, var(--charcoal), var(--charcoal-light)); }
+.stat-card.gold { background: linear-gradient(135deg, var(--orange), var(--orange-light)); color: var(--charcoal); }
 .stat-card.green { background: linear-gradient(135deg, #1e6b47, #2f9e6b); }
 .stat-card.red { background: linear-gradient(135deg, #7a1f2b, #b23a4a); }
 
 table.table thead {
-  background-color: var(--navy);
-  color: var(--gold-light);
+  background-color: var(--charcoal);
+  color: var(--orange-light);
 }
 
 .low-stock-badge {
@@ -69,8 +69,8 @@ table.table thead {
 }
 
 .footer-shawn {
-  background-color: var(--navy);
-  color: var(--gold-light);
+  background-color: var(--charcoal);
+  color: var(--orange-light);
   padding: 1rem 0;
   margin-top: 3rem;
 }

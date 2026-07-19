@@ -29,7 +29,8 @@ namespace ShawnBookshop.Controllers
 
             ViewBag.From = from?.ToString("yyyy-MM-dd");
             ViewBag.To = to?.ToString("yyyy-MM-dd");
-            ViewBag.TotalRevenue = await query.SumAsync(s => (decimal?)s.Total) ?? 0;
+            // SQLite's EF Core provider can't translate SUM() over decimal columns server-side.
+            ViewBag.TotalRevenue = (await query.Select(s => s.Total).ToListAsync()).Sum();
 
             return View(await query.OrderByDescending(s => s.SaleDate).ToListAsync());
         }

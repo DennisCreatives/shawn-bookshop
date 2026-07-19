@@ -20,15 +20,19 @@ namespace ShawnBookshop.Controllers
             ViewBag.TotalCustomers = await _context.Customers.CountAsync();
             ViewBag.LowStockCount = await _context.Books.CountAsync(b => b.StockQuantity <= b.ReorderLevel);
 
-            ViewBag.TodaySales = await _context.Sales
+            // Note: SQLite's EF Core provider can't translate SUM() over decimal columns server-side,
+            // so we pull the (small) result set client-side and sum in memory.
+            ViewBag.TodaySales = (await _context.Sales
                 .Where(s => s.SaleDate.Date == today)
-                .SumAsync(s => (decimal?)s.Total) ?? 0;
+                .Select(s => s.Total)
+                .ToListAsync()).Sum();
 
             ViewBag.TodayTransactions = await _context.Sales.CountAsync(s => s.SaleDate.Date == today);
 
-            ViewBag.MonthSales = await _context.Sales
+            ViewBag.MonthSales = (await _context.Sales
                 .Where(s => s.SaleDate.Month == today.Month && s.SaleDate.Year == today.Year)
-                .SumAsync(s => (decimal?)s.Total) ?? 0;
+                .Select(s => s.Total)
+                .ToListAsync()).Sum();
 
             ViewBag.RecentSales = await _context.Sales
                 .Include(s => s.Customer)
